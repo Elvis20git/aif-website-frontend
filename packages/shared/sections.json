@@ -1,0 +1,1533 @@
+{
+ "version": 1,
+ "sectionTypes": {
+  "home_hero": {
+   "label": "Homepage hero",
+   "description": "Full-screen opening with animated grain field, headline and two buttons.",
+   "fields": [
+    {
+     "name": "eyebrow",
+     "label": "Small heading",
+     "type": "text"
+    },
+    {
+     "name": "lines",
+     "label": "Headline lines",
+     "type": "strings",
+     "help": "One line per row. Rows 2 and 4 show in gold.",
+     "required": true
+    },
+    {
+     "name": "intro",
+     "label": "Supporting statement",
+     "type": "textarea"
+    },
+    {
+     "name": "cta1",
+     "label": "Primary button",
+     "type": "link"
+    },
+    {
+     "name": "cta2",
+     "label": "Secondary button",
+     "type": "link"
+    }
+   ]
+  },
+  "page_hero": {
+   "label": "Page header",
+   "description": "Dark green page title with introduction and section tabs.",
+   "fields": [
+    {
+     "name": "eyebrow",
+     "label": "Small heading",
+     "type": "text",
+     "help": "Leave empty to use the menu section name."
+    },
+    {
+     "name": "title",
+     "label": "Page title",
+     "type": "text",
+     "required": true,
+     "max": 140
+    },
+    {
+     "name": "intro",
+     "label": "Introduction",
+     "type": "textarea",
+     "max": 700
+    }
+   ]
+  },
+  "statistics": {
+   "label": "Statistics",
+   "description": "Animated key figures.",
+   "fields": [
+    {
+     "name": "eyebrow",
+     "label": "Small heading",
+     "type": "text"
+    },
+    {
+     "name": "title",
+     "label": "Heading",
+     "type": "text"
+    },
+    {
+     "name": "intro",
+     "label": "Introduction",
+     "type": "textarea"
+    },
+    {
+     "name": "stats",
+     "label": "Figures",
+     "type": "list",
+     "fields": [
+      {
+       "name": "prefix",
+       "label": "Prefix",
+       "type": "text",
+       "max": 4
+      },
+      {
+       "name": "value",
+       "label": "Number",
+       "type": "number",
+       "required": true
+      },
+      {
+       "name": "decimals",
+       "label": "Decimal places",
+       "type": "number"
+      },
+      {
+       "name": "suffix",
+       "label": "Suffix",
+       "type": "text",
+       "max": 4
+      },
+      {
+       "name": "label",
+       "label": "Description",
+       "type": "text",
+       "required": true,
+       "max": 160
+      },
+      {
+       "name": "pending",
+       "label": "Pending validation",
+       "type": "boolean"
+      },
+      {
+       "name": "source",
+       "label": "Source",
+       "type": "text"
+      },
+      {
+       "name": "note",
+       "label": "Validation note",
+       "type": "text"
+      }
+     ],
+     "itemLabel": "label",
+     "required": true
+    },
+    {
+     "name": "pendingNote",
+     "label": "Section validation note",
+     "type": "text"
+    },
+    {
+     "name": "pendingSource",
+     "label": "Validation source (shown in the chip tooltip)",
+     "type": "text"
+    },
+    {
+     "name": "background",
+     "label": "Background",
+     "type": "select",
+     "options": [
+      {
+       "value": "paper",
+       "label": "Light"
+      },
+      {
+       "value": "white",
+       "label": "White"
+      },
+      {
+       "value": "dark",
+       "label": "Dark green"
+      },
+      {
+       "value": "gold",
+       "label": "Gold"
+      },
+      {
+       "value": "mist",
+       "label": "Pale green"
+      }
+     ]
+    },
+    {
+     "name": "cta",
+     "label": "Button (optional)",
+     "type": "link"
+    }
+   ]
+  },
+  "split_feature": {
+   "label": "Image and text",
+   "description": "Image on one side, text on the other.",
+   "fields": [
+    {
+     "name": "eyebrow",
+     "label": "Small heading",
+     "type": "text"
+    },
+    {
+     "name": "title",
+     "label": "Heading",
+     "type": "text"
+    },
+    {
+     "name": "body",
+     "label": "Text",
+     "type": "paragraphs"
+    },
+    {
+     "name": "quote",
+     "label": "Quote",
+     "type": "textarea"
+    },
+    {
+     "name": "quoteLabel",
+     "label": "Quote caption",
+     "type": "text"
+    },
+    {
+     "name": "quotePending",
+     "label": "Quote pending validation",
+     "type": "boolean"
+    },
+    {
+     "name": "quotePendingSource",
+     "label": "Quote validation source",
+     "type": "text"
+    },
+    {
+     "name": "quotePendingNote",
+     "label": "Quote validation note",
+     "type": "text"
+    },
+    {
+     "name": "secondTitle",
+     "label": "Second heading",
+     "type": "text"
+    },
+    {
+     "name": "secondBody",
+     "label": "Second text",
+     "type": "paragraphs"
+    },
+    {
+     "name": "note",
+     "label": "Validation note",
+     "type": "textarea"
+    },
+    {
+     "name": "image",
+     "label": "Image",
+     "type": "image"
+    },
+    {
+     "name": "imageLabel",
+     "label": "Image needed (shown when no image)",
+     "type": "text"
+    },
+    {
+     "name": "imageSide",
+     "label": "Image position",
+     "type": "select",
+     "options": [
+      {
+       "value": "left",
+       "label": "Left"
+      },
+      {
+       "value": "right",
+       "label": "Right"
+      }
+     ]
+    },
+    {
+     "name": "aspect",
+     "label": "Image shape",
+     "type": "select",
+     "options": [
+      {
+       "value": "portrait",
+       "label": "Portrait"
+      },
+      {
+       "value": "tall",
+       "label": "Tall portrait"
+      },
+      {
+       "value": "landscape",
+       "label": "Landscape"
+      },
+      {
+       "value": "square",
+       "label": "Square"
+      }
+     ]
+    },
+    {
+     "name": "parallax",
+     "label": "Gentle parallax on scroll",
+     "type": "boolean"
+    },
+    {
+     "name": "background",
+     "label": "Background",
+     "type": "select",
+     "options": [
+      {
+       "value": "paper",
+       "label": "Light"
+      },
+      {
+       "value": "white",
+       "label": "White"
+      },
+      {
+       "value": "dark",
+       "label": "Dark green"
+      },
+      {
+       "value": "gold",
+       "label": "Gold"
+      },
+      {
+       "value": "mist",
+       "label": "Pale green"
+      }
+     ]
+    },
+    {
+     "name": "cta",
+     "label": "Button",
+     "type": "link"
+    },
+    {
+     "name": "link",
+     "label": "Text link",
+     "type": "link"
+    },
+    {
+     "name": "spacing",
+     "label": "Spacing",
+     "type": "select",
+     "options": [
+      {
+       "value": "standard",
+       "label": "Standard"
+      },
+      {
+       "value": "large",
+       "label": "Large"
+      }
+     ]
+    },
+    {
+     "name": "imageTone",
+     "label": "Placeholder colour",
+     "type": "select",
+     "options": [
+      {
+       "value": "forest",
+       "label": "Forest"
+      },
+      {
+       "value": "maize",
+       "label": "Maize"
+      },
+      {
+       "value": "sage",
+       "label": "Sage"
+      },
+      {
+       "value": "deep",
+       "label": "Deep"
+      },
+      {
+       "value": "earth",
+       "label": "Earth"
+      }
+     ]
+    }
+   ]
+  },
+  "impact_cards": {
+   "label": "Impact cards",
+   "description": "Three tall photo cards linking to impact pages.",
+   "fields": [
+    {
+     "name": "eyebrow",
+     "label": "Small heading",
+     "type": "text"
+    },
+    {
+     "name": "title",
+     "label": "Heading",
+     "type": "text"
+    },
+    {
+     "name": "cards",
+     "label": "Cards",
+     "type": "list",
+     "fields": [
+      {
+       "name": "title",
+       "label": "Title",
+       "type": "text",
+       "required": true
+      },
+      {
+       "name": "summary",
+       "label": "Summary",
+       "type": "textarea"
+      },
+      {
+       "name": "href",
+       "label": "Links to",
+       "type": "url"
+      },
+      {
+       "name": "image",
+       "label": "Image",
+       "type": "image"
+      }
+     ],
+     "itemLabel": "title",
+     "required": true
+    },
+    {
+     "name": "cta",
+     "label": "Button",
+     "type": "link"
+    }
+   ]
+  },
+  "partners_banner": {
+   "label": "Partners banner",
+   "description": "Shows partners marked ‘Show on homepage’.",
+   "fields": [
+    {
+     "name": "heading",
+     "label": "Heading",
+     "type": "text"
+    },
+    {
+     "name": "link",
+     "label": "Text link",
+     "type": "link"
+    },
+    {
+     "name": "pendingNote",
+     "label": "Validation note",
+     "type": "text"
+    },
+    {
+     "name": "pendingSource",
+     "label": "Validation source (shown in the chip tooltip)",
+     "type": "text"
+    }
+   ]
+  },
+  "products_showcase": {
+   "label": "Products showcase",
+   "description": "Institutional and consumer panels from the product catalogue.",
+   "fields": [
+    {
+     "name": "eyebrow",
+     "label": "Small heading",
+     "type": "text"
+    },
+    {
+     "name": "title",
+     "label": "Heading",
+     "type": "text"
+    },
+    {
+     "name": "intro",
+     "label": "Introduction",
+     "type": "textarea"
+    },
+    {
+     "name": "institutionalTitle",
+     "label": "Institutional panel heading",
+     "type": "text"
+    },
+    {
+     "name": "consumerTitle",
+     "label": "Consumer panel heading",
+     "type": "text"
+    },
+    {
+     "name": "institutionalEyebrow",
+     "label": "Institutional label",
+     "type": "text"
+    },
+    {
+     "name": "institutionalLink",
+     "label": "Institutional link text",
+     "type": "text"
+    },
+    {
+     "name": "consumerEyebrow",
+     "label": "Consumer label",
+     "type": "text"
+    },
+    {
+     "name": "consumerLink",
+     "label": "Consumer link text",
+     "type": "text"
+    }
+   ]
+  },
+  "news_latest": {
+   "label": "Latest news",
+   "description": "Most recent published articles.",
+   "fields": [
+    {
+     "name": "eyebrow",
+     "label": "Small heading",
+     "type": "text"
+    },
+    {
+     "name": "title",
+     "label": "Heading",
+     "type": "text"
+    },
+    {
+     "name": "count",
+     "label": "Number of articles",
+     "type": "number"
+    },
+    {
+     "name": "cta",
+     "label": "Button",
+     "type": "link"
+    }
+   ]
+  },
+  "statement_story": {
+   "label": "Statement and story",
+   "description": "Large statement beside story paragraphs.",
+   "fields": [
+    {
+     "name": "statement",
+     "label": "Statement",
+     "type": "text"
+    },
+    {
+     "name": "statementMuted",
+     "label": "Statement (muted part)",
+     "type": "text"
+    },
+    {
+     "name": "paragraphs",
+     "label": "Story paragraphs",
+     "type": "paragraphs"
+    }
+   ]
+  },
+  "vision_mission": {
+   "label": "Vision and mission",
+   "fields": [
+    {
+     "name": "heading",
+     "label": "Small heading",
+     "type": "text"
+    },
+    {
+     "name": "visionLabel",
+     "label": "Vision label",
+     "type": "text"
+    },
+    {
+     "name": "missionLabel",
+     "label": "Mission label",
+     "type": "text"
+    },
+    {
+     "name": "vision",
+     "label": "Vision",
+     "type": "textarea"
+    },
+    {
+     "name": "mission",
+     "label": "Mission",
+     "type": "textarea"
+    },
+    {
+     "name": "pending",
+     "label": "Pending validation",
+     "type": "boolean"
+    },
+    {
+     "name": "pendingNote",
+     "label": "Validation note",
+     "type": "text"
+    },
+    {
+     "name": "pendingSource",
+     "label": "Validation source (shown in the chip tooltip)",
+     "type": "text"
+    }
+   ]
+  },
+  "facts": {
+   "label": "Facts list with image",
+   "fields": [
+    {
+     "name": "title",
+     "label": "Heading",
+     "type": "text"
+    },
+    {
+     "name": "image",
+     "label": "Image",
+     "type": "image"
+    },
+    {
+     "name": "facts",
+     "label": "Facts",
+     "type": "list",
+     "fields": [
+      {
+       "name": "k",
+       "label": "Label",
+       "type": "text",
+       "required": true
+      },
+      {
+       "name": "v",
+       "label": "Value",
+       "type": "text",
+       "required": true
+      },
+      {
+       "name": "pending",
+       "label": "Pending validation",
+       "type": "boolean"
+      },
+      {
+       "name": "source",
+       "label": "Source",
+       "type": "text"
+      }
+     ],
+     "itemLabel": "k"
+    },
+    {
+     "name": "imageTone",
+     "label": "Placeholder colour",
+     "type": "select",
+     "options": [
+      {
+       "value": "forest",
+       "label": "Forest"
+      },
+      {
+       "value": "maize",
+       "label": "Maize"
+      },
+      {
+       "value": "sage",
+       "label": "Sage"
+      },
+      {
+       "value": "deep",
+       "label": "Deep"
+      },
+      {
+       "value": "earth",
+       "label": "Earth"
+      }
+     ]
+    }
+   ]
+  },
+  "note": {
+   "label": "Validation note",
+   "description": "Dashed review note; hidden when validation notes are off.",
+   "fields": [
+    {
+     "name": "text",
+     "label": "Note",
+     "type": "textarea",
+     "required": true
+    }
+   ]
+  },
+  "leadership": {
+   "label": "Executive team grid",
+   "description": "Published executive profiles with biography panel.",
+   "fields": [
+    {
+     "name": "note",
+     "label": "Validation note",
+     "type": "textarea"
+    },
+    {
+     "name": "emptyText",
+     "label": "Text when no profiles are published",
+     "type": "text"
+    }
+   ]
+  },
+  "pillars": {
+   "label": "Pillars",
+   "fields": [
+    {
+     "name": "eyebrow",
+     "label": "Small heading",
+     "type": "text"
+    },
+    {
+     "name": "title",
+     "label": "Heading",
+     "type": "text"
+    },
+    {
+     "name": "pillars",
+     "label": "Pillars",
+     "type": "list",
+     "fields": [
+      {
+       "name": "icon",
+       "label": "Icon",
+       "type": "select",
+       "options": [
+        {
+         "value": "nutrition",
+         "label": "Flask"
+        },
+        {
+         "value": "value-chains",
+         "label": "Sprout"
+        },
+        {
+         "value": "manufacturing",
+         "label": "Factory"
+        },
+        {
+         "value": "partnerships",
+         "label": "Handshake"
+        },
+        {
+         "value": "brands",
+         "label": "Package"
+        }
+       ]
+      },
+      {
+       "name": "title",
+       "label": "Title",
+       "type": "text",
+       "required": true
+      },
+      {
+       "name": "body",
+       "label": "Description",
+       "type": "textarea"
+      },
+      {
+       "name": "image",
+       "label": "Image",
+       "type": "image"
+      },
+      {
+       "name": "imageLabel",
+       "label": "Image needed (shown when no image)",
+       "type": "text"
+      }
+     ],
+     "itemLabel": "title"
+    }
+   ]
+  },
+  "sdgs": {
+   "label": "Sustainable Development Goals",
+   "fields": [
+    {
+     "name": "eyebrow",
+     "label": "Small heading",
+     "type": "text"
+    },
+    {
+     "name": "title",
+     "label": "Heading",
+     "type": "text"
+    },
+    {
+     "name": "goals",
+     "label": "Goals",
+     "type": "list",
+     "fields": [
+      {
+       "name": "goal",
+       "label": "Goal number",
+       "type": "number",
+       "required": true
+      },
+      {
+       "name": "title",
+       "label": "Title",
+       "type": "text",
+       "required": true
+      },
+      {
+       "name": "body",
+       "label": "Description",
+       "type": "textarea"
+      }
+     ],
+     "itemLabel": "title"
+    }
+   ]
+  },
+  "timeline": {
+   "label": "Timeline",
+   "fields": [
+    {
+     "name": "milestones",
+     "label": "Milestones",
+     "type": "list",
+     "fields": [
+      {
+       "name": "year",
+       "label": "Year",
+       "type": "text",
+       "required": true,
+       "max": 10
+      },
+      {
+       "name": "title",
+       "label": "Title",
+       "type": "text",
+       "required": true
+      },
+      {
+       "name": "body",
+       "label": "Description",
+       "type": "textarea"
+      },
+      {
+       "name": "pending",
+       "label": "Pending validation",
+       "type": "boolean"
+      }
+     ],
+     "itemLabel": "title",
+     "required": true
+    },
+    {
+     "name": "note",
+     "label": "Validation note",
+     "type": "textarea"
+    }
+   ]
+  },
+  "model_points": {
+   "label": "Numbered points",
+   "fields": [
+    {
+     "name": "eyebrow",
+     "label": "Small heading",
+     "type": "text"
+    },
+    {
+     "name": "title",
+     "label": "Heading",
+     "type": "text"
+    },
+    {
+     "name": "points",
+     "label": "Points",
+     "type": "list",
+     "fields": [
+      {
+       "name": "k",
+       "label": "Title",
+       "type": "text",
+       "required": true
+      },
+      {
+       "name": "v",
+       "label": "Description",
+       "type": "textarea"
+      }
+     ],
+     "itemLabel": "k"
+    }
+   ]
+  },
+  "partner_group": {
+   "label": "Partner group",
+   "description": "Partners of one group from the partner list.",
+   "fields": [
+    {
+     "name": "group",
+     "label": "Group",
+     "type": "select",
+     "options": [
+      {
+       "value": "shareholder",
+       "label": "Shareholders"
+      },
+      {
+       "value": "programme",
+       "label": "Programme partners"
+      }
+     ],
+     "required": true
+    },
+    {
+     "name": "eyebrow",
+     "label": "Small heading",
+     "type": "text"
+    },
+    {
+     "name": "title",
+     "label": "Heading",
+     "type": "text"
+    },
+    {
+     "name": "note",
+     "label": "Validation note",
+     "type": "textarea"
+    },
+    {
+     "name": "background",
+     "label": "Background",
+     "type": "select",
+     "options": [
+      {
+       "value": "paper",
+       "label": "Light"
+      },
+      {
+       "value": "white",
+       "label": "White"
+      },
+      {
+       "value": "dark",
+       "label": "Dark green"
+      },
+      {
+       "value": "gold",
+       "label": "Gold"
+      },
+      {
+       "value": "mist",
+       "label": "Pale green"
+      }
+     ]
+    },
+    {
+     "name": "pendingSource",
+     "label": "Validation source (shown in the chip tooltip)",
+     "type": "text"
+    }
+   ]
+  },
+  "big_number": {
+   "label": "Big number",
+   "fields": [
+    {
+     "name": "eyebrow",
+     "label": "Small heading",
+     "type": "text"
+    },
+    {
+     "name": "number",
+     "label": "Number",
+     "type": "text",
+     "required": true
+    },
+    {
+     "name": "unit",
+     "label": "Unit",
+     "type": "text"
+    },
+    {
+     "name": "text",
+     "label": "Text",
+     "type": "textarea"
+    }
+   ]
+  },
+  "wide_image": {
+   "label": "Wide image",
+   "fields": [
+    {
+     "name": "image",
+     "label": "Image",
+     "type": "image",
+     "required": true
+    }
+   ]
+  },
+  "steps": {
+   "label": "Steps",
+   "fields": [
+    {
+     "name": "eyebrow",
+     "label": "Small heading",
+     "type": "text"
+    },
+    {
+     "name": "title",
+     "label": "Heading",
+     "type": "text"
+    },
+    {
+     "name": "intro",
+     "label": "Introduction",
+     "type": "textarea"
+    },
+    {
+     "name": "steps",
+     "label": "Steps",
+     "type": "list",
+     "fields": [
+      {
+       "name": "title",
+       "label": "Title",
+       "type": "text",
+       "required": true
+      },
+      {
+       "name": "body",
+       "label": "Description",
+       "type": "textarea"
+      }
+     ],
+     "itemLabel": "title"
+    }
+   ]
+  },
+  "network": {
+   "label": "Statistics with lists (dark)",
+   "fields": [
+    {
+     "name": "eyebrow",
+     "label": "Small heading",
+     "type": "text"
+    },
+    {
+     "name": "title",
+     "label": "Heading",
+     "type": "text"
+    },
+    {
+     "name": "stats",
+     "label": "Figures",
+     "type": "list",
+     "fields": [
+      {
+       "name": "prefix",
+       "label": "Prefix",
+       "type": "text",
+       "max": 4
+      },
+      {
+       "name": "value",
+       "label": "Number",
+       "type": "number",
+       "required": true
+      },
+      {
+       "name": "decimals",
+       "label": "Decimal places",
+       "type": "number"
+      },
+      {
+       "name": "suffix",
+       "label": "Suffix",
+       "type": "text",
+       "max": 4
+      },
+      {
+       "name": "label",
+       "label": "Description",
+       "type": "text",
+       "required": true,
+       "max": 160
+      },
+      {
+       "name": "pending",
+       "label": "Pending validation",
+       "type": "boolean"
+      },
+      {
+       "name": "source",
+       "label": "Source",
+       "type": "text"
+      },
+      {
+       "name": "note",
+       "label": "Validation note",
+       "type": "text"
+      }
+     ],
+     "itemLabel": "label"
+    },
+    {
+     "name": "listATitle",
+     "label": "First list heading",
+     "type": "text"
+    },
+    {
+     "name": "listA",
+     "label": "First list",
+     "type": "strings"
+    },
+    {
+     "name": "listBTitle",
+     "label": "Second list heading",
+     "type": "text"
+    },
+    {
+     "name": "listB",
+     "label": "Second list",
+     "type": "strings"
+    }
+   ]
+  },
+  "chips_cloud": {
+   "label": "Word cloud",
+   "fields": [
+    {
+     "name": "eyebrow",
+     "label": "Small heading",
+     "type": "text"
+    },
+    {
+     "name": "title",
+     "label": "Heading",
+     "type": "text"
+    },
+    {
+     "name": "note",
+     "label": "Validation note",
+     "type": "text"
+    },
+    {
+     "name": "items",
+     "label": "Items",
+     "type": "strings"
+    },
+    {
+     "name": "pendingSource",
+     "label": "Validation source (shown in the chip tooltip)",
+     "type": "text"
+    }
+   ]
+  },
+  "image_points": {
+   "label": "Image with points",
+   "fields": [
+    {
+     "name": "image",
+     "label": "Image",
+     "type": "image"
+    },
+    {
+     "name": "points",
+     "label": "Points",
+     "type": "list",
+     "fields": [
+      {
+       "name": "title",
+       "label": "Title",
+       "type": "text",
+       "required": true
+      },
+      {
+       "name": "body",
+       "label": "Description",
+       "type": "textarea"
+      }
+     ],
+     "itemLabel": "title"
+    }
+   ]
+  },
+  "cta_banner": {
+   "label": "Call-to-action banner",
+   "fields": [
+    {
+     "name": "title",
+     "label": "Heading",
+     "type": "text",
+     "required": true
+    },
+    {
+     "name": "body",
+     "label": "Text",
+     "type": "text"
+    },
+    {
+     "name": "cta",
+     "label": "Button",
+     "type": "link"
+    }
+   ]
+  },
+  "products_list": {
+   "label": "Product details",
+   "description": "All visible products in one category.",
+   "fields": [
+    {
+     "name": "category",
+     "label": "Category",
+     "type": "select",
+     "options": [
+      {
+       "value": "institutional",
+       "label": "Institutional"
+      },
+      {
+       "value": "consumer",
+       "label": "Consumer"
+      }
+     ],
+     "required": true
+    },
+    {
+     "name": "eyebrow",
+     "label": "Label above each product name",
+     "type": "text"
+    }
+   ]
+  },
+  "product_range": {
+   "label": "Product range cards",
+   "fields": [
+    {
+     "name": "category",
+     "label": "Category",
+     "type": "select",
+     "options": [
+      {
+       "value": "institutional",
+       "label": "Institutional"
+      },
+      {
+       "value": "consumer",
+       "label": "Consumer"
+      }
+     ],
+     "required": true
+    },
+    {
+     "name": "title",
+     "label": "Heading",
+     "type": "text"
+    },
+    {
+     "name": "markets",
+     "label": "Markets line",
+     "type": "text"
+    },
+    {
+     "name": "marketsPending",
+     "label": "Markets pending validation",
+     "type": "boolean"
+    },
+    {
+     "name": "marketsPendingSource",
+     "label": "Markets validation source",
+     "type": "text"
+    },
+    {
+     "name": "marketsPendingNote",
+     "label": "Markets validation note",
+     "type": "text"
+    }
+   ]
+  },
+  "reports": {
+   "label": "Report library",
+   "description": "Published reports with View and Download.",
+   "fields": [
+    {
+     "name": "olderTitle",
+     "label": "Earlier reports heading",
+     "type": "text"
+    },
+    {
+     "name": "emptyText",
+     "label": "Text when no reports are published",
+     "type": "text"
+    }
+   ]
+  },
+  "news_listing": {
+   "label": "News listing",
+   "description": "Featured article, filters, search and load more.",
+   "fields": [
+    {
+     "name": "featuredLabel",
+     "label": "Featured label",
+     "type": "text"
+    },
+    {
+     "name": "allTitle",
+     "label": "All articles heading",
+     "type": "text"
+    },
+    {
+     "name": "emptyText",
+     "label": "Text when no articles are published",
+     "type": "text"
+    }
+   ]
+  },
+  "contact": {
+   "label": "Contact details and form",
+   "fields": [
+    {
+     "name": "routes",
+     "label": "Enquiry routes",
+     "type": "list",
+     "fields": [
+      {
+       "name": "k",
+       "label": "Title",
+       "type": "text",
+       "required": true
+      },
+      {
+       "name": "email",
+       "label": "Email",
+       "type": "text",
+       "required": true
+      },
+      {
+       "name": "note",
+       "label": "Note",
+       "type": "text"
+      },
+      {
+       "name": "link",
+       "label": "Link",
+       "type": "link"
+      },
+      {
+       "name": "pending",
+       "label": "Pending validation",
+       "type": "boolean"
+      },
+      {
+       "name": "pendingSource",
+       "label": "Validation source",
+       "type": "text"
+      },
+      {
+       "name": "pendingNote",
+       "label": "Validation note",
+       "type": "text"
+      }
+     ],
+     "itemLabel": "k"
+    },
+    {
+     "name": "formTitle",
+     "label": "Form heading",
+     "type": "text"
+    },
+    {
+     "name": "topics",
+     "label": "Topics",
+     "type": "strings",
+     "required": true
+    },
+    {
+     "name": "success",
+     "label": "Confirmation message",
+     "type": "textarea"
+    },
+    {
+     "name": "visitTitle",
+     "label": "Address heading",
+     "type": "text"
+    },
+    {
+     "name": "followTitle",
+     "label": "Social links heading",
+     "type": "text"
+    }
+   ]
+  },
+  "map": {
+   "label": "Location map",
+   "fields": [
+    {
+     "name": "heading",
+     "label": "Small heading",
+     "type": "text"
+    }
+   ]
+  },
+  "values": {
+   "label": "Values",
+   "fields": [
+    {
+     "name": "eyebrow",
+     "label": "Small heading",
+     "type": "text"
+    },
+    {
+     "name": "title",
+     "label": "Heading",
+     "type": "text"
+    },
+    {
+     "name": "values",
+     "label": "Values",
+     "type": "list",
+     "fields": [
+      {
+       "name": "name",
+       "label": "Value",
+       "type": "text",
+       "required": true
+      },
+      {
+       "name": "body",
+       "label": "Description",
+       "type": "text"
+      }
+     ],
+     "itemLabel": "name"
+    },
+    {
+     "name": "note",
+     "label": "Validation note",
+     "type": "text"
+    }
+   ]
+  },
+  "openings": {
+   "label": "Open roles",
+   "fields": [
+    {
+     "name": "eyebrow",
+     "label": "Small heading",
+     "type": "text"
+    },
+    {
+     "name": "title",
+     "label": "Heading",
+     "type": "text"
+    },
+    {
+     "name": "openings",
+     "label": "Roles",
+     "type": "list",
+     "fields": [
+      {
+       "name": "title",
+       "label": "Role",
+       "type": "text",
+       "required": true
+      },
+      {
+       "name": "team",
+       "label": "Team",
+       "type": "text"
+      },
+      {
+       "name": "location",
+       "label": "Location",
+       "type": "text"
+      },
+      {
+       "name": "summary",
+       "label": "Summary",
+       "type": "textarea"
+      },
+      {
+       "name": "note",
+       "label": "Validation note",
+       "type": "text"
+      },
+      {
+       "name": "pendingSource",
+       "label": "Validation source",
+       "type": "text"
+      }
+     ],
+     "itemLabel": "title"
+    },
+    {
+     "name": "emptyText",
+     "label": "Text when there are no roles",
+     "type": "text"
+    },
+    {
+     "name": "applyTitle",
+     "label": "How to apply heading",
+     "type": "text"
+    },
+    {
+     "name": "applyBody",
+     "label": "How to apply text",
+     "type": "textarea"
+    }
+   ]
+  },
+  "next_steps": {
+   "label": "Keep exploring links",
+   "fields": [
+    {
+     "name": "title",
+     "label": "Heading",
+     "type": "text"
+    },
+    {
+     "name": "items",
+     "label": "Links",
+     "type": "list",
+     "fields": [
+      {
+       "name": "label",
+       "label": "Title",
+       "type": "text",
+       "required": true
+      },
+      {
+       "name": "href",
+       "label": "Link",
+       "type": "url",
+       "required": true
+      },
+      {
+       "name": "body",
+       "label": "Description",
+       "type": "text"
+      }
+     ],
+     "itemLabel": "label"
+    }
+   ]
+  }
+ },
+ "pageTemplates": {}
+}

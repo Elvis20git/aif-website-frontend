@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(New-Item -ItemType Directory -Force \"C:\\\\Users\\\\100123\\\\OneDrive - AIF Rwanda\\\\Murengerantwari, Elvis\\\\Downloads\\\\aif-website-cms-v1\\\\aif-website-frontend\\\\.github\\\\workflows\")",
+      "Bash(Out-Null)",
+      "PowerShell(New-Item *)"
+    ]
+  }
+}

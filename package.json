@@ -1,0 +1,12 @@
+{
+  "name": "aif-platform",
+  "private": true,
+  "workspaces": ["packages/*", "apps/*"],
+  "scripts": {
+    "build": "npm run build -w apps/web && npm run build -w apps/admin",
+    "dev:web": "npm run dev -w apps/web",
+    "dev:admin": "npm run dev -w apps/admin",
+    "typecheck": "npm run typecheck -w apps/web && npm run typecheck -w apps/admin"
+  },
+  "engines": { "node": ">=20.11" }
+}

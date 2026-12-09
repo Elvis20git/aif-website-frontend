@@ -1,0 +1,21 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(npm *)",
+      "PowerShell(psql *)",
+      "PowerShell(Test-Path *)",
+      "PowerShell($pgBin = \"C:\\\\Program Files\\\\PostgreSQL\\\\16\\\\bin\"; & \"$pgBin\\\\psql.exe\" -U postgres -c \"\\\\l\" 2>&1)",
+      "PowerShell($pgBin = \"C:\\\\Program Files\\\\PostgreSQL\\\\16\\\\bin\"; & \"$pgBin\\\\psql.exe\" -U postgres -c \"\\\\du\" 2>&1)",
+      "PowerShell($pgBin = \"C:\\\\Program Files\\\\PostgreSQL\\\\16\\\\bin\"; & \"$pgBin\\\\psql.exe\" -U postgres -d aif_website -c \"\\\\dt\" 2>&1)",
+      "PowerShell(Get-Content \"C:\\\\Program Files\\\\PostgreSQL\\\\16\\\\data\\\\pg_hba.conf\" | Where-Object { $_ -notmatch \"^#\" -and $_ -ne \"\" })",
+      "PowerShell(Set-Location *)",
+      "PowerShell($root = \"C:\\\\Users\\\\100123\\\\OneDrive - AIF Rwanda\\\\Murengerantwari, Elvis\\\\Downloads\\\\aif-website-cms-v1\\\\aif-platform\"; Start-Process -NoNewWindow -FilePath \"npm\" -ArgumentList \"run dev -w apps/web\" -WorkingDirectory $root -RedirectStandardOutput \"$root\\\\web.log\" -RedirectStandardError \"$root\\\\web.err\"; Start-Process -NoNewWindow -FilePath \"npm\" -ArgumentList \"run dev -w apps/admin\" -WorkingDirectory $root -RedirectStandardOutput \"$root\\\\admin.log\" -RedirectStandardError \"$root\\\\admin.err\")",
+      "PowerShell(Get-Command *)",
+      "PowerShell($root = \"C:\\\\Users\\\\100123\\\\OneDrive - AIF Rwanda\\\\Murengerantwari, Elvis\\\\Downloads\\\\aif-website-cms-v1\\\\aif-platform\"; Start-Process -FilePath \"powershell.exe\" -ArgumentList \"-NoProfile -Command `\"Set-Location '$root'; npm run dev -w apps/web 2>&1 | Tee-Object -FilePath '$root\\\\web.log'`\"\" -WindowStyle Normal; Start-Process -FilePath \"powershell.exe\" -ArgumentList \"-NoProfile -Command `\"Set-Location '$root'; npm run dev -w apps/admin 2>&1 | Tee-Object -FilePath '$root\\\\admin.log'`\"\" -WindowStyle Normal)",
+      "PowerShell(try { $r = Invoke-WebRequest -Uri \"http://127.0.0.1:8000/api/pages/\" -TimeoutSec 5 -ErrorAction Stop; \"Status: $\\($r.StatusCode\\)\" } catch { \"Error: $_\" })",
+      "PowerShell(try { $r = Invoke-WebRequest -Uri \"http://127.0.0.1:8000/api/health\" -TimeoutSec 5 -ErrorAction Stop; \"Status: $\\($r.StatusCode\\) - $\\($r.Content\\)\" } catch { \"Error: $_\" })",
+      "PowerShell(Get-Process *)",
+      "PowerShell(netstat *)"
+    ]
+  }
+}

@@ -1,0 +1,24 @@
+export type ImageObj = { id: number; src: string; srcSet: string; alt: string; width: number | null; height: number | null };
+export type LinkObj = { label: string; href: string } | null;
+export type Stat = { id?: string; prefix?: string; value: number; decimals?: number | null; suffix?: string; label: string; note?: string; pending: boolean; source: string };
+export type NavChild = { label: string; href: string; visible?: boolean };
+export type NavItem = { label: string; href: string; visible?: boolean; children?: NavChild[] };
+export type Settings = {
+  siteName: string; legalName: string; email: string; recruitmentEmail: string; procurementEmail: string; addressLines: string[]; mapsUrl: string;
+  socials: { name: string; url: string }[]; headerCta: LinkObj; footerStatement: string; footerAccent: string; footerButtons: { label: string; href: string }[];
+  copyright: string; seoDefaultTitle: string; seoTitleSuffix: string; seoDefaultDescription: string; seoDefaultImage: ImageObj | null; showValidationNotes: boolean;
+};
+export type Site = { settings: Settings; navigation: { header: NavItem[]; footerExplore: NavChild[]; footerCompany: NavChild[] } };
+export type Category = "Reports" | "Visits" | "People" | "Products" | "Community";
+export type ArticleCard = { slug: string; title: string; excerpt: string; image: ImageObj | null; imagePosition?: string; date: string; category: Category; featured: boolean; author?: string };
+export type Article = ArticleCard & { body: any; gallery: (ImageObj | null)[]; showReport: boolean; reviewNotes: string[]; seoDescription?: string };
+export type Executive = { slug: string; name: string; title: string; photo: ImageObj | null; intro: string; bio: string[] };
+export type Product = { slug: string; name: string; category: string; image: ImageObj | null; audience: string; description: string; ingredients: string; pack: string; channel: string };
+export type Partner = { slug: string; name: string; group: "shareholder" | "programme"; role: string; body: string; logo: ImageObj | null; showOnHome: boolean; pending: boolean };
+export type Report = { slug: string; title: string; type: string; year: number; period: string; theme: string; description: string; pdf: string | null; sizeMB: number | null; cover: ImageObj | null; pages: number | null; chapters: string[] };
+export type Seo = { title: string; description: string; canonical: string; image: string | null };
+export type Section = { id: number | string; type: string; data: Record<string, any> };
+export type Collections = { executives?: Executive[]; partners?: Partner[]; products?: Product[]; productCategories?: { slug: string; name: string; href: string }[]; news?: ArticleCard[]; reports?: Report[] };
+export type PagePayload = { page: { title: string; slug: string; path: string; template: string; menuSection: string; sections: Section[]; seo: Seo }; collections: Collections };
+export type ArticlePayload = { article: Article; related: ArticleCard[]; report: Report | null; seo: Seo };
+export type Resolved = { kind: "page"; data: PagePayload } | { kind: "article"; data: ArticlePayload } | { kind: "notfound"; data: null };
