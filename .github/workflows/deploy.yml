@@ -11,22 +11,15 @@ concurrency:
 
 jobs:
   deploy:
-    runs-on: ubuntu-latest
+    runs-on: self-hosted
     steps:
-      - name: Build on the server over SSH
-        uses: appleboy/ssh-action@v1.2.0
-        with:
-          host: ${{ secrets.SSH_HOST }}
-          username: ${{ secrets.SSH_USER }}
-          key: ${{ secrets.SSH_KEY }}
-          port: ${{ secrets.SSH_PORT }}
-          script_stop: true
-          command_timeout: 20m
-          script: |
-            set -euo pipefail
-            cd /srv/aif-website/frontend
-            git fetch --all --prune
-            git reset --hard origin/main
-            npm ci --no-audit --no-fund
-            npm run build
-            echo "Frontend built from $(git rev-parse --short HEAD) at $(date -Is)"
+      - name: Pull and build
+        run: |
+          set -euo pipefail
+          cd /srv/aif-website/frontend
+          git fetch --all --prune
+          git reset --hard origin/main
+          docker compose build frontend
+          docker compose run --rm frontend
+          docker image prune -f >/dev/null 2>&1 || true
+          echo "Frontend built from $(git rev-parse --short HEAD)"

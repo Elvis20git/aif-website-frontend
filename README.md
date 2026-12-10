@@ -17,8 +17,12 @@ Both Vite dev servers proxy /api, /media, /files, /preview to the API on :8000.
 
 Pushing to `main` triggers the GitHub Actions workflow at
 `.github/workflows/deploy.yml`. It SSHes into **aif-srv-01**, pulls the latest
-commit, and runs `npm run build`. The Django backend serves `apps/web/dist` and
-`apps/admin/dist` directly and picks up new builds without a restart.
+commit, rebuilds the Docker image (`docker compose build frontend`), and runs the
+one-shot build container (`docker compose run --rm frontend`). The container writes
+`apps/web/dist` and `apps/admin/dist` directly to the bind-mounted host paths that
+the Django container serves — no Django restart needed.
+
+To trigger a deploy manually, use the **Actions** tab → *workflow_dispatch*.
 
 Required repository secrets (Settings → Secrets and variables → Actions):
 
@@ -28,6 +32,3 @@ Required repository secrets (Settings → Secrets and variables → Actions):
 | `SSH_USER` | SSH login username |
 | `SSH_KEY` | Private key (the matching public key must be in `~/.ssh/authorized_keys` on the server) |
 | `SSH_PORT` | SSH port (usually `22`) |
-
-You can also trigger a manual deploy from the **Actions** tab using the
-*workflow_dispatch* event.

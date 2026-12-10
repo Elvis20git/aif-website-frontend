@@ -1,0 +1,9 @@
+services:
+  frontend:
+    build: .
+    image: aif-website-frontend:latest
+    container_name: aif-frontend-build
+    volumes:
+      - /srv/aif-website/web-dist:/app/apps/web/dist
+      - /srv/aif-website/admin-dist:/app/apps/admin/dist
+    # one-shot: `docker compose run --rm frontend` builds both bundles and exits
