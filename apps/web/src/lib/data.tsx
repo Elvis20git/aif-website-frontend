@@ -1,4 +1,4 @@
-import { QueryClient, useQuery } from "@tanstack/react-query";
+import { keepPreviousData, QueryClient, useQuery } from "@tanstack/react-query";
 import { createContext, useContext, type ReactNode } from "react";
 import type { Resolved, Site } from "./types";
 
@@ -37,6 +37,19 @@ async function getJSON<T>(url: string): Promise<T> {
   return r.json();
 }
 
+function resolveQueryFn(path: string) {
+  return async (): Promise<Resolved> => {
+    try {
+      const r = await getJSON<any>(`/api/public/resolve?path=${encodeURIComponent(path)}`);
+      const { kind, ...data } = r;
+      return { kind, data } as Resolved;
+    } catch (e: any) {
+      if (e?.status === 404) return { kind: "notfound", data: null };
+      throw e;
+    }
+  };
+}
+
 export function useSiteQuery() {
   return useQuery({
     queryKey: ["site"],
@@ -51,18 +64,18 @@ export function useResolve(path: string) {
   const initial = path === bootPath && boot ? ({ kind: boot.kind, data: boot.data } as Resolved) : undefined;
   return useQuery<Resolved>({
     queryKey: ["resolve", path],
-    queryFn: async () => {
-      try {
-        const r = await getJSON<any>(`/api/public/resolve?path=${encodeURIComponent(path)}`);
-        const { kind, ...data } = r;
-        return { kind, data } as Resolved;
-      } catch (e: any) {
-        if (e?.status === 404) return { kind: "notfound", data: null };
-        throw e;
-      }
-    },
+    queryFn: resolveQueryFn(path),
     initialData: initial,
     staleTime: initial && isPreview ? Infinity : 30_000,
+    placeholderData: keepPreviousData,
+  });
+}
+
+export function prefetchResolve(path: string) {
+  return queryClient.prefetchQuery({
+    queryKey: ["resolve", path],
+    queryFn: resolveQueryFn(path),
+    staleTime: 30_000,
   });
 }
 
@@ -86,10 +99,10 @@ export async function postEnquiry(body: Record<string, unknown>): Promise<{ ok: 
     const r = await fetch("/api/public/enquiries", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
     const j = await r.json().catch(() => ({}));
     if (r.ok) return { ok: true };
-    if (r.status === 429) return { ok: false, errors: {}, message: "You’ve sent several messages recently. Please try again later or email us directly." };
+    if (r.status === 429) return { ok: false, errors: {}, message: "You've sent several messages recently. Please try again later or email us directly." };
     const errors = j.errors ?? {};
     return { ok: false, errors, message: Object.keys(errors).length ? undefined : j.message || "Something went wrong. Please try again." };
   } catch {
-    return { ok: false, errors: {}, message: "We couldn’t reach the server. Check your connection and try again." };
+    return { ok: false, errors: {}, message: "We couldn't reach the server. Check your connection and try again." };
   }
 }

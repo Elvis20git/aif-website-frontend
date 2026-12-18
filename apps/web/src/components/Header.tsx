@@ -58,6 +58,17 @@ export function Header() {
       )}
       style={{ paddingTop: "env(safe-area-inset-top, 0px)" }}
     >
+      {/* Gradient scrim behind the header when in transparent state so white nav text stays legible
+          over any background colour, including light sections. Fades out as the header goes solid. */}
+      <div
+        aria-hidden="true"
+        className={cn(
+          "pointer-events-none absolute inset-x-0 top-0 -z-10 h-24 bg-gradient-to-b from-forest-950/40 to-transparent",
+          "transition-opacity duration-500",
+          solid || drawer ? "opacity-0" : "opacity-100"
+        )}
+      />
+
       <div className={cn("shell flex items-center justify-between transition-[height] duration-500", scrolled ? "h-16" : "h-20 md:h-24")}>
         <Link href="/" aria-label="Africa Improved Foods — home" className="relative z-10 shrink-0">
           <Wordmark />

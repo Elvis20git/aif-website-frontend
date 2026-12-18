@@ -18,7 +18,9 @@
 }
 
 @layer base {
-  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  /* Forest background on <html> so a transparent frame can never be white.
+     Pages that end short show forest below the footer rather than paper — matches the footer colour. */
+  html { -webkit-text-size-adjust: 100%; background-color: #0e3a2c; }
   body {
     @apply bg-paper font-sans text-ink antialiased;
     font-size: 1.0625rem;
@@ -71,3 +73,8 @@
 /* Prototype: hide validation flags and image-slot captions when notes are off */
 .hide-notes .proto-note { display: none !important; }
 
+/* RouteProgress indeterminate sweep — only applied via motion-safe: so reduced-motion users see a static bar */
+@keyframes route-progress {
+  from { transform: translateX(-300%); }
+  to   { transform: translateX(300%); }
+}
